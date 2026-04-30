@@ -386,10 +386,21 @@
   .controls {
     margin-top: 36px;
     display: flex;
-    gap: 16px;
+    flex-direction: column;
+    gap: 14px;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
+  }
+
+  .button-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+    min-width: 200px;
+  }
+  .button-stack button {
+    width: 100%;
   }
 
   button {
@@ -716,10 +727,11 @@
   </div>
 
   <div class="controls">
-    <button id="shuffle">Shuffle Card</button>
-    <button id="clear" class="danger">Reset Stamps</button>
-    <button id="print">Print</button>
     <span class="status" id="status">0 / 24 stamped</span>
+    <div class="button-stack">
+      <button id="shuffle">Shuffle Card</button>
+      <button id="clear" class="danger">Reset Stamps</button>
+    </div>
   </div>
 
   <footer>
@@ -930,7 +942,6 @@
     triggeredLines.clear();
     updateStatus();
   });
-  document.getElementById('print').addEventListener('click', () => window.print());
   document.getElementById('closeWin').addEventListener('click', () => {
     winBanner.classList.remove('show');
   });
